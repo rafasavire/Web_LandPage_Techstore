@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TECHSTORE - Tienda de Tecnología</title>
+    <style>
+
+        /* CONFIGURACIÓN GENERAL */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background-color: #f4f6f9;
+
+            color: #333;
+
+        }
+
+        /* CABECERA */
+
+        header {
+
+            background-color: #101c36;
+
+            color: white;
+
+            padding: 20px 8%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+        .logo {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #00c8ff;
+
+        }
+
+        nav a {
+
+            color: white;
+
+            text-decoration: none;
+
+            margin-left: 25px;
+
+            font-size: 15px;
+
+        }
+
+        nav a:hover {
+
+            color: #00c8ff;
+
+        }
+
+        /* BANNER PRINCIPAL */
+
+        .banner {
+
+            height: 420px;
+
+            background:
+
+                linear-gradient(
+
+                    rgba(0,0,0,0.65),
+
+                    rgba(0,0,0,0.65)
+
+                ),
+
+                url("https://images.unsplash.com/photo-1496181133206-80ce9b88a853")
+
+                center/cover;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            color: white;
+
+            padding: 20px;
+
+        }
+
+        .banner h1 {
+
+            font-size: 48px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .banner p {
+
+            font-size: 20px;
+
+            margin-bottom: 30px;
+
+        }
+
+        .boton {
+
+            background-color: #00aaff;
+
+            color: white;
+
+            padding: 14px 30px;
+
+            text-decoration: none;
+
+            border-radius: 6px;
+
+            font-weight: bold;
+
+        }
+
+        .boton:hover {
+
+            background-color: #0077cc;
+
+        }
+
+        /* SECCIÓN PRODUCTOS */
+
+        .productos {
+
+            padding: 60px 8%;
+
+            text-align: center;
+
+        }
+
+        .productos h2 {
+
+            font-size: 34px;
+
+            margin-bottom: 15px;
+
+            color: #101c36;
+
+        }
+
+        .subtitulo {
+
+            color: #777;
+
+            margin-bottom: 40px;
+
+        }
+
+        /* GRID DE PRODUCTOS */
+
+        .contenedor-productos {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 25px;
+
+        }
+
+        /* TARJETA */
+
+        .producto {
+
+            background-color: white;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+            transition: transform 0.3s;
+
+        }
+
+        .producto:hover {
+
+            transform: translateY(-8px);
+
+        }
+
+        .producto img {
+
+            width: 100%;
+
+            height: 190px;
+
+            object-fit: cover;
+
+        }
+
+        .producto-info {
+
+            padding: 20px;
+
+        }
+
+        .producto h3 {
+
+            font-size: 19px;
+
+            margin-bottom: 10px;
+
+            color: #101c36;
+
+        }
+
+        .producto p {
+
+            font-size: 14px;
+
+            color: #777;
+
+            margin-bottom: 15px;
+
+        }
+
+        .precio {
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            color: #0099dd;
+
+            margin-bottom: 15px;
+
+        }
+
+        .comprar {
+
+            display: block;
+
+            background-color: #101c36;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 11px;
+
+            border-radius: 5px;
+
+        }
+
+        .comprar:hover {
+
+            background-color: #00aaff;
+
+        }
+
+        /* SECCIÓN VENTAJAS */
+
+        .ventajas {
+
+            background-color: #e5f6ff;
+
+            display: flex;
+
+            justify-content: space-around;
+
+            padding: 40px 8%;
+
+            text-align: center;
+
+        }
+
+        .ventaja h3 {
+
+            color: #101c36;
+
+            margin-bottom: 10px;
+
+        }
+
+        .ventaja p {
+
+            color: #666;
+
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+
+            background-color: #101c36;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+        }
+
+        footer h3 {
+
+            font-size: 24px;
+
+            color: #00c8ff;
+
+            margin-bottom: 15px;
+
+        }
+
+        .redes {
+
+            margin: 20px 0;
+
+        }
+
+        .redes a {
+
+            color: white;
+
+            text-decoration: none;
+
+            margin: 0 12px;
+
+            font-size: 16px;
+
+        }
+
+        .redes a:hover {
+
+            color: #00c8ff;
+
+        }
+
+        footer p {
+
+            font-size: 13px;
+
+            color: #bbb;
+
+            margin-top: 15px;
+
+        }
+
+        /* DISEÑO RESPONSIVE */
+
+        @media (max-width: 1000px) {
+
+            .contenedor-productos {
+
+                grid-template-columns: repeat(2, 1fr);
+
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+
+                flex-direction: column;
+
+                gap: 20px;
+
+            }
+
+            nav a {
+
+                margin: 0 7px;
+
+                font-size: 13px;
+
+            }
+
+            .banner h1 {
+
+                font-size: 32px;
+
+            }
+
+            .banner p {
+
+                font-size: 16px;
+
+            }
+
+            .contenedor-productos {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .ventajas {
+
+                flex-direction: column;
+
+                gap: 25px;
+
+            }
+
+        }
+
+    </style>
+    
+
+</head>
+
+<body>
+    <!-- CABECERA -->
+
+    <header>
+        <div class="logo">
+            TECHSTORE
+        </div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+    </header>
+
+    <!-- BANNER -->
+
+    <section class="banner" id="inicio">
+        <h1>La tecnología del futuro</h1>
+
+        <p>
+            Descubre los mejores productos tecnológicos
+            al mejor precio.
+        </p>
+
+        <a href="#productos" class="boton">
+            Ver productos
+        </a>
+    </section>
+
+</body>
+
+<!-- CATÁLOGO -->
+<section class="productos" id="productos">
+
+    <h2>Nuestros productos</h2>
+
+    <p class="subtitulo">
+        Descubre nuestra selección de tecnología.
+    </p>
+
+    <div class="contenedor-productos">
+
+        <!-- PRODUCTO 1 -->
+        <article class="producto">
+            <img
+                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
+                alt="Ordenador portátil">
+
+            <div class="producto-info">
+                <h3>Portátil Profesional</h3>
+
+                <p>
+                    Ordenador portátil de alto rendimiento
+                    para trabajar y estudiar.
+                </p>
+
+                <div class="precio">699,99 €</div>
+
+                <a href="#" class="comprar">
+                    Comprar
+                </a>
+            </div>
+        </article>
+
+        <!-- PRODUCTO 2 -->
+        <article class="producto">
+            <img
+                src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+                alt="Teléfono móvil">
+
+            <div class="producto-info">
+                <h3>Smartphone Pro</h3>
+
+                <p>
+                    Teléfono móvil con cámara de alta
+                    resolución y gran pantalla.
+                </p>
+
+                <div class="precio">499,99 €</div>
+
+                <a href="#" class="comprar">
+                    Comprar
+                </a>
+            </div>
+        </article>
+
+        <!-- PRODUCTO 3 -->
+        <article class="producto">
+            <img
+                src="https://images.unsplash.com/photo-1552233707-a3185320d9a0"
+                alt="Cámara profesional">
+
+            <div class="producto-info">
+                <h3>Cámara Pro</h3>
+
+                <p>
+                    Cámara profesional con sensor de imagen de alta resolución.
+                </p>
+
+                <div class="precio">2850,99 €</div>
+
+                <a href="#" class="comprar">
+                    Comprar
+                </a>
+            </div>
+        </article>
+
+        <!-- PRODUCTO 4 -->
+        <article class="producto">
+            <img
+                
+                src="https://plus.unsplash.com/premium_photo-1678565546470-e94fb3e9501e?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Workstation Linux profesional Desarrollo Backend + Frontend">
+
+            <div class="producto-info">
+                <h3>Workstation Linux Pro</h3>
+
+                <p>
+                    Ordenador profesional para Desarrollo Backend + Frontend.
+                </p>
+
+                <div class="precio">5950,99 €</div>
+
+                <a href="#" class="comprar">
+                    Comprar
+                </a>
+            </div>
+        </article>
+
+        <!-- PRODUCTO 5 -->
+        <article class="producto">
+            <img
+                
+                src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a"
+                alt="Smartwatch">
+
+            <div class="producto-info">
+                <h3>Smartwatch</h3>
+
+                <p>
+                    Reloj inteligente con pantalla digital y conectividad.
+                </p>
+
+                <div class="precio">99,99 €</div>
+
+                <a href="#" class="comprar">
+                    Comprar
+                </a>
+            </div>
+        </article>
+
+        <!-- PRODUCTO 6 -->
+        <article class="producto">
+            <img
+                
+                src="https://images.unsplash.com/photo-1628832307345-7404b47f1751?q=80&w=1183&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Ratón gaming">
+
+            <div class="producto-info">
+                <h3>Ratón Gaming</h3>
+
+                <p>
+                    Ratón ergonómico para videojuegos y trabajo profesional.
+                </p>
+
+                <div class="precio">39,99 €</div>
+
+                <a href="#" class="comprar">
+                    Comprar
+                </a>
+            </div>
+        </article>
+
+        <!-- PRODUCTO 7 -->
+        <article class="producto">
+            <img
+                
+                src="https://images.unsplash.com/photo-1710999699036-e61e76227f23?q=80&w=1179&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Teclado mecánico">
+
+            <div class="producto-info">
+                <h3>Teclado Mecánico</h3>
+
+                <p>
+                    Teclado mecánico diseñado para mejorar tu productividad.
+                </p>
+
+                <div class="precio">59,99 €</div>
+
+                <a href="#" class="comprar">
+                    Comprar
+                </a>
+            </div>
+        </article>
+
+        <!-- PRODUCTO 8 -->
+        <article class="producto">
+            <img
+                
+                src="https://images.unsplash.com/photo-1666771410140-0573b232426e?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Monitor Ultra HD">
+
+            <div class="producto-info">
+                <h3>Monitor Ultra HD</h3>
+
+                <p>
+                    Monitor de alta resolución para trabajar y jugar.
+                </p>
+
+                <div class="precio">259,99 €</div>
+
+                <a href="#" class="comprar">
+                    Comprar
+                </a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- VENTAJAS -->
+<section class="ventajas">
+    <div class="ventaja">
+        <h3>🚚 Envío gratuito</h3>
+        <p>En pedidos superiores a 50 €.</p>
+    </div>
+
+    <div class="ventaja">
+        <h3>🔒 Pago seguro</h3>
+        <p>Compra con total tranquilidad.</p>
+    </div>
+
+    <div class="ventaja">
+        <h3>⭐ Calidad garantizada</h3>
+        <p>Productos seleccionados.</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+    <h3>TECHSTORE</h3>
+
+    <p>
+        Tu tienda de confianza en tecnología.
+    </p>
+
+    <div class="redes">
+        <a href="https://www.facebook.com/" target="_blank">
+            Facebook
+        </a>
+
+        <a href="https://www.instagram.com/" target="_blank">
+            Instagram
+        </a>
+
+        <a href="https://www.youtube.com/" target="_blank">
+            YouTube
+        </a>
+
+        <a href="https://www.linkedin.com/" target="_blank">
+            LinkedIn
+        </a>
+    </div>
+
+    <p>
+        © 2026 TECHSTORE - Todos los derechos reservados.
+    </p>
+</footer>
+
+
+</html>
